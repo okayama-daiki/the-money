@@ -20,11 +20,11 @@ class Money {
     }
 
     static Money dollar(int amount) {
-        return new Dollar(amount, "USD");
+        return new Money(amount, "USD");
     }
 
     static Money franc(int amount) {
-        return new Franc(amount, "CHF");
+        return new Money(amount, "CHF");
     }
 
     Money times(int multiplier) {
@@ -33,19 +33,5 @@ class Money {
 
     String currency() {
         return currency;
-    }
-}
-
-class Dollar extends Money {
-
-    Dollar(int amount, String currency) {
-        super(amount, currency);
-    }
-}
-
-class Franc extends Money {
-
-    Franc(int amount, String currency) {
-        super(amount, currency);
     }
 }

@@ -12,7 +12,7 @@
 - [x] `5CHF * 2` = `10CHF`
 - [ ] Dollar と Franc の重複
 - [x] equals の一般化
-- [ ] times の一般化
+- [x] times の一般化
 - [x] Franc と Dollar を比較する
 - [x] 通貨の概念
-- [ ] testFrancMultiplicaton を削除する？
+- [x] testFrancMultiplicaton を削除する？
