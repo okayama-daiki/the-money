@@ -1,8 +1,16 @@
 package tdd;
 
-class Dollar {
+class Money {
 
-    private int amount;
+    protected int amount;
+
+    public boolean equals(Object object) {
+        Money money = (Money) object;
+        return this.amount == money.amount;
+    }
+}
+
+class Dollar extends Money {
 
     Dollar(int amount) {
         this.amount = amount;
@@ -11,16 +19,9 @@ class Dollar {
     Dollar times(int multiplier) {
         return new Dollar(amount * multiplier);
     }
-
-    public boolean equals(Object object) {
-        Dollar dollar = (Dollar) object;
-        return this.amount == dollar.amount;
-    }
 }
 
-class Franc {
-
-    private int amount;
+class Franc extends Money {
 
     Franc(int amount) {
         this.amount = amount;
@@ -28,10 +29,5 @@ class Franc {
 
     Franc times(int multiplier) {
         return new Franc(amount * multiplier);
-    }
-
-    public boolean equals(Object object) {
-        Franc dollar = (Franc) object;
-        return this.amount == dollar.amount;
     }
 }
