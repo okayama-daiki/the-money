@@ -16,9 +16,7 @@ class Money {
 
     public boolean equals(Object object) {
         Money money = (Money) object;
-        return (
-            this.amount == money.amount && getClass().equals(money.getClass())
-        );
+        return (this.amount == money.amount && this.currency == money.currency);
     }
 
     static Money dollar(int amount) {
