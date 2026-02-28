@@ -6,3 +6,7 @@ gcm() {
   fi
   git commit -m "$1"
 }
+
+test() {
+  ./gradlew test
+}
