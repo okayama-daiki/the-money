@@ -8,5 +8,5 @@ gcm() {
 }
 
 test() {
-  ./gradlew -t test
+  ./gradlew test
 }
