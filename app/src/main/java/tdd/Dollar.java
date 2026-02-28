@@ -28,7 +28,7 @@ class Money {
     }
 
     Money times(int multiplier) {
-        return null;
+        return new Money(amount * multiplier, currency);
     }
 
     String currency() {
@@ -41,19 +41,11 @@ class Dollar extends Money {
     Dollar(int amount, String currency) {
         super(amount, currency);
     }
-
-    Money times(int multiplier) {
-        return new Dollar(amount * multiplier, currency);
-    }
 }
 
 class Franc extends Money {
 
     Franc(int amount, String currency) {
         super(amount, currency);
-    }
-
-    Money times(int multiplier) {
-        return new Franc(amount * multiplier, currency);
     }
 }
