@@ -20,6 +20,8 @@ abstract class Money {
     }
 
     abstract Money times(int multiplier);
+
+    abstract String currency();
 }
 
 class Dollar extends Money {
@@ -31,6 +33,10 @@ class Dollar extends Money {
     Money times(int multiplier) {
         return new Dollar(amount * multiplier);
     }
+
+    String currency() {
+        return "USD";
+    }
 }
 
 class Franc extends Money {
@@ -41,5 +47,9 @@ class Franc extends Money {
 
     Money times(int multiplier) {
         return new Franc(amount * multiplier);
+    }
+
+    String currency() {
+        return "CHF";
     }
 }
