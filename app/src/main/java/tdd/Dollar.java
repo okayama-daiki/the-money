@@ -1,9 +1,13 @@
 package tdd;
 
-abstract class Money {
+class Money {
 
     protected int amount;
     protected String currency;
+
+    public String toString() {
+        return amount + " " + currency;
+    }
 
     Money(int amount, String currency) {
         this.amount = amount;
@@ -25,7 +29,9 @@ abstract class Money {
         return new Franc(amount, "CHF");
     }
 
-    abstract Money times(int multiplier);
+    Money times(int multiplier) {
+        return null;
+    }
 
     String currency() {
         return currency;
@@ -39,7 +45,7 @@ class Dollar extends Money {
     }
 
     Money times(int multiplier) {
-        return Money.dollar(amount * multiplier);
+        return new Dollar(amount * multiplier, currency);
     }
 }
 
@@ -50,6 +56,6 @@ class Franc extends Money {
     }
 
     Money times(int multiplier) {
-        return Money.franc(amount * multiplier);
+        return new Money(amount * multiplier, currency);
     }
 }
