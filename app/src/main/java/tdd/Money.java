@@ -48,3 +48,9 @@ class Bank {
         return Money.dollar(10);
     }
 }
+
+class Sum {
+
+    Money augend;
+    Money addend;
+}
