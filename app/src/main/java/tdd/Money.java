@@ -35,21 +35,23 @@ class Money implements Expression {
         return new Sum(this, addend);
     }
 
+    public Money reduce(String to) {
+        return this;
+    }
+
     String currency() {
         return currency;
     }
 }
 
-interface Expression {}
+interface Expression {
+    Money reduce(String to);
+}
 
 class Bank {
 
     Money reduce(Expression source, String to) {
-        if (source instanceof Money) {
-            return (Money) source;
-        }
-        Sum sum = (Sum) source;
-        return sum.reduce(to);
+        return source.reduce(to);
     }
 }
 
@@ -63,7 +65,7 @@ class Sum implements Expression {
         this.addend = addend;
     }
 
-    Money reduce(String to) {
+    public Money reduce(String to) {
         int amount = augend.amount + addend.amount;
         return new Money(amount, to);
     }
