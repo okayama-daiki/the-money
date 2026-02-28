@@ -32,7 +32,7 @@ class Money implements Expression {
     }
 
     Expression plus(Money addend) {
-        return new Money(amount + addend.amount, currency);
+        return new Sum(this, addend);
     }
 
     String currency() {
@@ -49,8 +49,13 @@ class Bank {
     }
 }
 
-class Sum {
+class Sum implements Expression {
 
     Money augend;
     Money addend;
+
+    Sum(Money augend, Money addend) {
+        this.augend = augend;
+        this.addend = addend;
+    }
 }
