@@ -6,5 +6,5 @@
 - [x] Bank.reduce(Money)
 - [x] Money を変換して換算を行う
 - [x] Reduce(Bank, String)
-- [ ] Sum.plus
+- [x] Sum.plus
 - [ ] Expression.times
