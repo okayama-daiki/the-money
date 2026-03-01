@@ -30,7 +30,7 @@ class Money implements Expression {
         return new Money(amount, "CHF");
     }
 
-    Expression times(int multiplier) {
+    public Expression times(int multiplier) {
         return new Money(amount * multiplier, currency);
     }
 
@@ -50,6 +50,7 @@ class Money implements Expression {
 
 interface Expression {
     Expression plus(Expression addend);
+    Expression times(int multiplier);
     Money reduce(Bank bank, String to);
 }
 
@@ -85,6 +86,10 @@ class Sum implements Expression {
 
     public Expression plus(Expression addend) {
         return new Sum(this, addend);
+    }
+
+    public Expression times(int multiplier) {
+        return new Sum(augend.times(multiplier), addend.times(multiplier));
     }
 
     public Money reduce(Bank bank, String to) {

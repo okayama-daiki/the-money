@@ -7,6 +7,6 @@ gcm() {
   git commit -m "$1"
 }
 
-test() {
+t() {
   ./gradlew test --info
 }
