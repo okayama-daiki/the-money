@@ -6,3 +6,4 @@
 - [x] Bank.reduce(Money)
 - Money を変換して換算を行う
 - Reduce(Bank, String)
+- vim で上に大ジャンプをする／スクロールせずに
